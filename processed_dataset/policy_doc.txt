@@ -1,0 +1,92 @@
+
+OLIST E-COMMERCE PLATFORM — CUSTOMER SUPPORT POLICY DOCUMENT
+Version 2.0 | Effective: January 2018 | Jurisdiction: Brazil
+
+=====================================
+SECTION 1: RETURN & REFUND POLICY
+=====================================
+
+1.1 RETURN WINDOW
+Customers have the right to return any product within 7 (seven) calendar days
+of receiving the item, in accordance with Article 49 of the Brazilian Consumer
+Defense Code (Codigo de Defesa do Consumidor - CDC). This right applies to
+purchases made online without the need to provide a reason.
+
+1.2 EXTENDED RETURN FOR DEFECTIVE PRODUCTS
+For defective or damaged products, the return window is extended to 30 days
+for non-durable goods and 90 days for durable goods (electronics, appliances,
+furniture), per CDC Article 26.
+
+1.3 REFUND PROCESSING TIMELINE
+- Credit card payments: 5-10 business days (up to 2 billing cycles)
+- Boleto bancario: 3-5 business days to the registered bank account
+- Debit payments: 3-7 business days
+- Gift vouchers: 1-2 business days (reissued as store credit)
+
+1.4 REFUND ELIGIBILITY CONDITIONS
+Full refund is issued when:
+- Product is returned within the 7-day window in original condition
+- Product arrived defective or damaged
+- Product does not match the description or photos
+- Order was canceled before shipment
+Partial refunds may apply if products show signs of use beyond inspection.
+
+=====================================
+SECTION 2: DELIVERY POLICY
+=====================================
+
+2.1 DELIVERY TIMEFRAMES
+Standard delivery: 5-20 business days depending on seller location and
+customer zip code. Estimated delivery dates are calculated at checkout.
+
+2.2 LATE DELIVERY COMPENSATION
+If delivery exceeds the estimated date by more than 7 days, the customer
+is entitled to:
+- Priority customer support response (within 4 hours)
+- Option to cancel the order and receive a full refund
+- 10% discount voucher on next purchase (goodwill gesture)
+
+2.3 LOST PACKAGE POLICY
+If tracking shows no update for 7+ consecutive days and the estimated
+delivery date has passed, a Lost Package Investigation is initiated.
+Resolution options: full refund OR free re-shipment.
+Investigation period: up to 10 business days.
+
+2.4 WRONG ITEM DELIVERED
+If you received the wrong item:
+1. Take photos of the received item and packaging
+2. Contact support through the app or website
+3. A return label will be provided at no cost
+4. Replacement will be shipped or full refund issued within 5 business days
+
+=====================================
+SECTION 3: SELLER RESPONSIBILITIES
+=====================================
+
+3.1 DISPATCH SLA
+Sellers must dispatch orders within 3 business days of order confirmation.
+Failure to dispatch results in automatic order cancellation and full refund.
+
+3.2 PRODUCT ACCURACY
+Sellers are required to ensure product listings accurately represent the item
+in terms of: photos, description, dimensions, weight, and category.
+
+3.3 HIGH COMPLAINT SELLERS
+Sellers with complaint rates above 25% or average ratings below 3.0/5 are
+placed under review. Orders from flagged sellers receive enhanced monitoring.
+
+=====================================
+SECTION 4: CUSTOMER RIGHTS (CDC)
+=====================================
+
+4.1 Under Brazilian law, customers have the right to:
+- Clear and accurate product information (CDC Art. 6, III)
+- Cancel online purchases within 7 days without penalty (CDC Art. 49)
+- Receive products matching their description (CDC Art. 35)
+- Claim repair, replacement, or refund for defective products (CDC Art. 18)
+
+4.2 ESCALATION PATH
+If your issue is not resolved within SLA timeframes:
+1. Request escalation to Tier 2 support in the chat
+2. Contact PROCON (consumer protection authority): procon.sp.gov.br
+3. File complaint at consumidor.gov.br
