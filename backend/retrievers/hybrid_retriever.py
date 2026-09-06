@@ -6,10 +6,10 @@ from __future__ import annotations
 
 from typing import Optional
 
+from config import DENSE_WEIGHT, SPARSE_WEIGHT, RERANKER_MODEL_NAME
 import numpy as np
 from sentence_transformers import CrossEncoder
 
-from config import DENSE_WEIGHT, SPARSE_WEIGHT, RERANKER_MODEL_NAME
 from retrievers.faiss_retriever import FAISSRetriever, RetrievedDoc
 from retrievers.bm25_builder import tokenize_for_bm25, BM25Okapi
 

@@ -4,6 +4,7 @@ import Sidebar from './components/Sidebar'
 import Chat from './pages/Chat'
 import Operations from './pages/Operations'
 import Sellers from './pages/Sellers'
+import InsightsPage from './pages/InsightsPage'
 import Settings from './pages/Settings'
 
 export default function App() {
@@ -16,7 +17,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Chat />} />
           <Route path="/dashboard" element={<Operations />} />
-          <Route path="/insights" element={<Sellers />} />
+          <Route path="/sellers" element={<Sellers />} />
+          <Route path="/insights" element={<InsightsPage />} />
           <Route path="/settings" element={<Settings />} />
         </Routes>
       </main>

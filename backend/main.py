@@ -7,15 +7,22 @@ import os
 import sys
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
+# Ensure UTF-8 output on Windows
+if sys.platform == "win32":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
 
 # Ensure the backend directory is on sys.path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
 from routes.analytics import router as analytics_router
 from routes.chat import router as chat_router
-from routes.feedback import router as feedback_router
 from routes.insights import router as insights_router
 
 
@@ -61,13 +68,14 @@ async def lifespan(app: FastAPI):
     print("✓ HybridRetriever ready (FAISS + BM25 + RRF + CrossEncoder)")
 
     # 6. Setup LLM (Groq)
+    from config import LLM_MODEL, LLM_TEMPERATURE, LLM_MAX_TOKENS
     from langchain_groq import ChatGroq
     llm = ChatGroq(
-        model="llama-3.1-8b-instant",
-        temperature=0.1,
-        max_tokens=600,
+        model=LLM_MODEL,
+        temperature=LLM_TEMPERATURE,
+        max_tokens=LLM_MAX_TOKENS,
     )
-    print("✓ LLM configured (Groq llama-3.1-8b-instant)")
+    print(f"✓ LLM configured (Groq {LLM_MODEL})")
 
     # 7. Build LangChain chains
     from rag.rewriter import build_rewrite_chain
@@ -145,7 +153,6 @@ app.add_middleware(
 app.include_router(chat_router)
 app.include_router(analytics_router)
 app.include_router(insights_router)
-app.include_router(feedback_router)
 
 
 @app.get("/health")

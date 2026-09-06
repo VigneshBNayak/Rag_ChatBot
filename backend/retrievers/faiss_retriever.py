@@ -8,10 +8,6 @@ import json
 from dataclasses import dataclass, field
 from typing import Optional
 
-import faiss
-import numpy as np
-from sentence_transformers import SentenceTransformer
-
 from config import (
     DEFAULT_K,
     FAISS_DIR,
@@ -19,6 +15,10 @@ from config import (
     CHUNK_FILES,
     MIN_SCORE,
 )
+
+import faiss
+import numpy as np
+from sentence_transformers import SentenceTransformer
 
 
 @dataclass
