@@ -1,12 +1,15 @@
-# GRACE
-### Grounded Retrieval Agentic Customer support Engine
+# GRACE — Intelligent E-Commerce Support Chatbot
+### Grounded Retrieval Agentic Customer Support Engine (`Rag_ChatBot`)
 
-> **Paper:** *Hybrid Retrieval-Augmented Generation with Agentic Tool Orchestration for Grounded E-Commerce Customer Support*
+> **Repository:** [github.com/VigneshBNayak/Rag_ChatBot](https://github.com/VigneshBNayak/Rag_ChatBot)  
+> **Paper:** *Hybrid Retrieval-Augmented Generation with Agentic Tool Orchestration for Grounded E-Commerce Customer Support*  
 > PES University, Department of Computer Science, Bengaluru
 
 ---
 
 ## Overview
+
+**GRACE** stands for **G**rounded **R**etrieval **A**gentic **C**ustomer support **E**ngine. 
 
 Existing e-commerce chatbots follow rigid decision trees and produce scripted, generic responses that are disconnected from a customer's actual transaction. This system replaces that paradigm with a **hybrid Retrieval-Augmented Generation (RAG) and agentic reasoning architecture** that:
 
@@ -68,12 +71,13 @@ Evaluated on 50 representative support queries using the RAGAS framework, the sy
 ## Project Structure
 
 ```
-GenAI/
+Rag_ChatBot/
 ├── backend/                        # FastAPI backend
 │   ├── main.py                     # App entry point, lifespan startup loader
-│   ├── config.py                   # All constants and configuration
-│   ├── requirements.txt
-│   ├── .env                        # API keys (not committed)
+│   ├── config.py                   # Central settings, paths & model parameters
+│   ├── demo_runner.py              # Script to run 15 benchmarked demo queries
+│   ├── requirements.txt            # Python dependencies
+│   ├── .env                        # API keys (GROQ_API_KEY)
 │   │
 │   ├── agent/                      # LangGraph agentic layer
 │   │   ├── graph.py                # State machine definition (nodes + edges)
@@ -88,7 +92,7 @@ GenAI/
 │   │   ├── multi_query.py          # Multi-query expansion chain
 │   │   ├── compressor.py           # Context compression chain
 │   │   ├── context.py              # Context window formatter
-│   │   └── multi_hop.py            # Multi-hop retrieval (partial)
+│   │   └── multi_hop.py            # Multi-hop retrieval
 │   │
 │   ├── retrievers/                 # Retrieval components
 │   │   ├── faiss_retriever.py      # FAISS dense retriever (all-MiniLM-L6-v2)
@@ -115,31 +119,24 @@ GenAI/
 │   ├── embeddings/
 │   │   └── embed_model.py          # Singleton loader for all-MiniLM-L6-v2
 │   │
-│   └── preprocessing/              # Data preparation scripts (run once offline)
+│   └── evaluation/                 # Ragas evaluation scripts & test dataset
 │
 ├── frontend/                       # React + Vite SPA
 │   ├── src/
-│   │   ├── components/             # Chat UI, analytics dashboard
-│   │   └── App.jsx
+│   │   ├── components/             # Chat UI, Sidebar, MetricCard, Panel, Badge
+│   │   ├── pages/                  # Chat, Operations, Sellers, InsightsPage, Settings
+│   │   └── App.jsx                 # Client router
 │   └── package.json
 │
-├── faiss_indexes/                  # Pre-built FAISS indexes (not committed to git)
-│   ├── main_index/
-│   ├── complaints_index/
-│   └── policy_index/
+├── results/                        # Ragas evaluation outputs & demo reports
+│   ├── baseline_results/           # Initial evaluation scores
+│   ├── optimised_results/          # Post-optimization scores
+│   └── presentation_demo_results/  # Demo queries, tool usage & latency report
 │
-├── processed_dataset/              # Processed Parquet files (not committed)
-│   ├── order_lookup.parquet        # Per-order: status, dates, delay, payment, review
-│   └── seller_kpi.parquet          # Per-seller: rating, late rate, complaint rate
-│
-├── embeddings/                     # Embedding notebooks / cached embeddings
-├── results/                        # RAGAS evaluation outputs
-├── paper/                          # IEEE conference paper (LaTeX)
-│   ├── main.tex
-│   ├── Architecture.png
-│   ├── LangGraph.png
-│   └── Presentation.pptx
-└── embeddings-vector-db.ipynb      # Notebook for building FAISS indexes
+├── demo_questions.md               # 15 sample questions with IDs for presentation
+├── embeddings-vector-db.ipynb      # Notebook for building FAISS indexes & data prep
+├── .gitattributes                  # Git LFS configuration for large binaries
+└── .gitignore                      # Git ignore rules
 ```
 
 ---
@@ -222,7 +219,7 @@ Key settings:
 
 ```python
 MEMORY_MAX_TURNS   = 5        # Sliding window conversation turns per session
-LLM_MODEL          = "llama-3.1-8b-instant"
+LLM_MODEL          = "openai/gpt-oss-20b"  # Default Groq model (or set in .env)
 LLM_TEMPERATURE    = 0.1
 LLM_MAX_TOKENS     = 600
 RERANKER_MODEL     = "cross-encoder/ms-marco-MiniLM-L-6-v2"
